@@ -1,35 +1,53 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { CartProvider } from "@/components/CartContext";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const playfair = Playfair_Display({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-playfair",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Sable & Loom — Considered Tailoring",
+  title: "Sable & Loom — Considered Tailoring & Knitwear",
   description:
-    "Modern tailored clothing: outerwear, knitwear, trousers and shirting, cut to last. Demo storefront.",
+    "Modern tailored clothing: outerwear, knitwear, trousers, and shirting cut to last. Demo storefront.",
+  openGraph: {
+    title: "Sable & Loom — Considered Tailoring & Knitwear",
+    description:
+      "Modern tailored clothing: outerwear, knitwear, trousers, and shirting cut to last.",
+    type: "website",
+  },
 };
 
-// Root layout: minimal semantic shell. Header/footer/page chrome is owned by
-// the frontend role (Agent_02) — keep page-level chrome out of this file.
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${playfair.variable} ${jakarta.variable} ${plexMono.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-white text-neutral-900">
-        {/* TODO(frontend): global <Header /> (nav + cart badge) goes here */}
-        <main className="flex-1">{children}</main>
-        {/* TODO(frontend): global <Footer /> goes here (use mt-auto pattern) */}
+      <body
+        className="min-h-screen bg-[#F7F5F0] text-[#191816] selection:bg-[#191816] selection:text-[#F7F5F0]"
+        suppressHydrationWarning
+      >
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
