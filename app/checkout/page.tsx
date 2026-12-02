@@ -59,12 +59,12 @@ export default function CheckoutPage() {
         setError(extractApiError(data, "Unable to place demo order."));
         return;
       }
+      await refreshCart();
       setConfirmedOrder({
         ...(data as Order),
         fullAddress: address.trim(),
         postalCode: postalCode.trim(),
       });
-      await refreshCart();
     } catch {
       setError("Network error while submitting demo checkout.");
     } finally {
